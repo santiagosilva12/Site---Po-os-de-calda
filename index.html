@@ -27,10 +27,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icons/icon-192.png">
   <link rel="icon" type="image/png" href="assets/images/logo-transparent.png">
 
-  <!-- Fonts: Google Fonts (Montserrat, Plus Jakarta Sans & Playfair Display) -->
+  <!-- Fonts: Google Fonts (Barlow Condensed, Montserrat, Plus Jakarta Sans & Playfair Display) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
@@ -51,10 +51,10 @@
         <a href="#inicio" class="nav-link active">Início</a>
         <a href="#sobre" class="nav-link">Sobre Nós</a>
         <a href="#frota" class="nav-link">Frota</a>
-        <a href="#passo-a-passo" class="nav-link">Como Funciona</a>
-        <a href="#trajetos" class="nav-link">Veículo Real</a>
         <a href="#servicos" class="nav-link">Serviços</a>
-        <a href="#faq" class="nav-link">Dúvidas</a>
+        <a href="#passo-a-passo" class="nav-link">Como Funciona</a>
+        <a href="#experiencia" class="nav-link">Experiência</a>
+        <a href="#faq" class="nav-link">Perguntas Frequentes</a>
         
         <!-- Seletor de Idioma no menu mobile (PT · EN · ES) -->
         <div class="mobile-drawer-lang">
@@ -68,21 +68,47 @@
 
       <!-- Action Button & Language Selector -->
       <div class="nav-actions">
-        <!-- Language Selector (Desktop) -->
+        <!-- Language Selector (Desktop - Bandeiras quadradas minimalistas nítidas: Brasil, EUA, Espanha) -->
         <div class="lang-selector" aria-label="Seletor de idioma">
-          <button type="button" class="lang-btn active" data-lang="pt" title="Português">PT</button>
-          <span class="lang-divider">|</span>
-          <button type="button" class="lang-btn" data-lang="en" title="English">EN</button>
-          <span class="lang-divider">|</span>
-          <button type="button" class="lang-btn" data-lang="es" title="Español">ES</button>
+          <button type="button" class="lang-btn active" data-lang="pt" title="Português (Brasil)" aria-label="Português">
+            <svg class="flag-svg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+              <rect width="28" height="28" fill="#009C3B" shape-rendering="crispEdges"/>
+              <polygon points="14,3 25,14 14,25 3,14" fill="#FFDF00"/>
+              <circle cx="14" cy="14" r="5.4" fill="#002776"/>
+              <path d="M9.2 12.8c3.2-1 6.6-.4 9.6 1.6" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" title="English (USA)" aria-label="English">
+            <svg class="flag-svg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+              <rect width="28" height="28" fill="#FFFFFF" shape-rendering="crispEdges"/>
+              <rect y="0" width="28" height="4" fill="#B22234" shape-rendering="crispEdges"/>
+              <rect y="8" width="28" height="4" fill="#B22234" shape-rendering="crispEdges"/>
+              <rect y="16" width="28" height="4" fill="#B22234" shape-rendering="crispEdges"/>
+              <rect y="24" width="28" height="4" fill="#B22234" shape-rendering="crispEdges"/>
+              <rect width="14" height="16" fill="#3C3B6E" shape-rendering="crispEdges"/>
+              <rect x="2" y="3" width="2" height="2" fill="#FFFFFF" shape-rendering="crispEdges"/>
+              <rect x="6" y="3" width="2" height="2" fill="#FFFFFF" shape-rendering="crispEdges"/>
+              <rect x="10" y="3" width="2" height="2" fill="#FFFFFF" shape-rendering="crispEdges"/>
+              <rect x="4" y="7" width="2" height="2" fill="#FFFFFF" shape-rendering="crispEdges"/>
+              <rect x="8" y="7" width="2" height="2" fill="#FFFFFF" shape-rendering="crispEdges"/>
+              <rect x="2" y="11" width="2" height="2" fill="#FFFFFF" shape-rendering="crispEdges"/>
+              <rect x="6" y="11" width="2" height="2" fill="#FFFFFF" shape-rendering="crispEdges"/>
+              <rect x="10" y="11" width="2" height="2" fill="#FFFFFF" shape-rendering="crispEdges"/>
+            </svg>
+          </button>
+          <button type="button" class="lang-btn" data-lang="es" title="Español (España)" aria-label="Español">
+            <svg class="flag-svg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+              <rect y="0" width="28" height="7" fill="#AA151B" shape-rendering="crispEdges"/>
+              <rect y="7" width="28" height="14" fill="#F1BF00" shape-rendering="crispEdges"/>
+              <rect y="21" width="28" height="7" fill="#AA151B" shape-rendering="crispEdges"/>
+              <rect x="6" y="10" width="5" height="8" rx="1" fill="#AA151B"/>
+              <rect x="7.5" y="12" width="2" height="4" fill="#F1BF00"/>
+            </svg>
+          </button>
         </div>
 
-        <!-- Botão Fale Conosco Discreto & Elegante (Outline Desktop) -->
+        <!-- Botão Fale Conosco Verde (Menos arredondado, sem ícone) -->
         <a href="https://wa.me/553591215394?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20transporte%20executivo." target="_blank" class="btn-header-contact" id="btnHeaderContact" aria-label="Fale conosco pelo WhatsApp">
-          <svg class="wa-outline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17.5 14.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.5s-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.8 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.6.2-1.7-.1-.2-.3-.3-.6-.5z"></path>
-            <path d="M12 21a9 9 0 0 0 4.6-1.3L21 21l-1.3-4.4A9 9 0 1 0 12 21z"></path>
-          </svg>
           <span class="btn-contact-text">Fale conosco</span>
         </a>
 
@@ -121,11 +147,14 @@
        HERO SECTION (Minimalista, Fino & Elegante)
        ========================================================================== -->
   <section class="hero" id="inicio">
-    <!-- Minimalist Executive Background (Vídeo com Cortina Fosca) -->
+    <!-- Minimalist Executive Background (Toyota Corolla Sedan chegando em velocidade constante) -->
     <div class="hero-video-bg">
-      <video autoplay muted loop playsinline preload="metadata" poster="assets/images/hero.jpg">
-        <source src="assets/videos/hero-bg.mp4?v=4" type="video/mp4">
+      <img src="assets/images/corolla-hero-frame.jpg" alt="Toyota Corolla Sedan Executivo chegando pela serra de Poços de Caldas" class="hero-corolla-bg" fetchpriority="high">
+      <!--
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/images/corolla-hero-frame.jpg">
+        <source src="assets/videos/hero-bg.mp4?v=5" type="video/mp4">
       </video>
+      -->
       <div class="hero-video-overlay"></div>
     </div>
 
@@ -133,36 +162,36 @@
       <div class="hero-f-pattern">
         <!-- Top Tag (Selo de Alcance e Disponibilidade) -->
         <div class="hero-tag">
-          <span class="tag-desktop">SUL DE MINAS · SÃO PAULO · ATENDIMENTO 24H</span>
+          <span class="tag-desktop">SUL DE MINAS · SÃO PAULO · AEROPORTOS GRU, CGH &amp; VCP · 24H</span>
           <span class="tag-mobile">POÇOS DE CALDAS · SÃO PAULO</span>
         </div>
 
-        <!-- Headline (H1 fino e minimalista no mobile) -->
+        <!-- Headline (Tipografia Condensada de Alto Impacto no Desktop) -->
         <h1 class="hero-title">
           <span class="hero-line">Transporte executivo</span>
           <span class="hero-line">de Poços de Caldas</span>
           <span class="hero-line">para onde <span class="highlight">sua agenda</span> levar.</span>
         </h1>
 
-        <!-- Subtítulo / Linha de Apoio -->
+        <!-- Subtítulo / Linha de Apoio Enriquecida -->
         <div class="hero-sub-wrapper">
           <p class="hero-mobile-desc">Transfers, viagens corporativas e diárias com motorista.</p>
           <ul class="hero-sub-list" id="heroSubList">
             <li>
               <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Transfers para aeroportos</span>
+              <span>Transfers para aeroportos (GRU, CGH e VCP) com monitoramento de voo</span>
             </li>
             <li>
               <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Viagens corporativas</span>
+              <span>Viagens corporativas com pontualidade, sigilo absoluto e nota fiscal</span>
             </li>
             <li>
               <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span>Diárias com motorista</span>
+              <span>Diárias e eventos com motorista particular em veículos de alto padrão</span>
             </li>
           </ul>
           <p class="hero-subline" id="heroSubline">
-            Sul de Minas e São Paulo · Um só contato, do orçamento ao desembarque.
+            Frota executiva revisada, conforto de primeira classe e um único contato dedicado — do orçamento imediato ao desembarque.
           </p>
         </div>
 
@@ -217,6 +246,26 @@
         </div>
       </div>
     </div>
+
+    <!-- Botão Giratório Criativo (Circular Luxury Badge) -->
+    <a href="#frota" class="hero-spin-badge" aria-label="Explorar frota executiva e atendimento 24h">
+      <svg class="spin-badge-ring" viewBox="0 0 160 160" width="144" height="144" aria-hidden="true">
+        <defs>
+          <path id="heroSpinCircle" d="M 80, 80 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"/>
+        </defs>
+        <text class="spin-badge-text">
+          <textPath href="#heroSpinCircle" startOffset="0%">
+            RESERVAR AGORA • EXECUTIVO 24H • POÇOS DE CALDAS •
+          </textPath>
+        </text>
+      </svg>
+      <span class="spin-badge-core">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </span>
+    </a>
   </section>
 
   <!-- ==========================================================================
@@ -815,6 +864,118 @@
   </section>
 
   <!-- ==========================================================================
+       EXPERIENCE / GOOGLE REVIEWS SECTION (EXPERIÊNCIA DE QUEM JÁ VIAJOU)
+       ========================================================================== -->
+  <section class="experience-section" id="experiencia">
+    <div class="container-wide">
+      <div class="exp-header">
+        <div class="exp-eyebrow">
+          <span class="exp-google-g" aria-hidden="true">G</span>
+          <span>GOOGLE AVALIAÇÕES · NOTA MÁXIMA</span>
+        </div>
+        <h2 class="exp-title">
+          A experiência de quem já viajou com a<br>
+          Transporte Executivo Poços de Caldas
+        </h2>
+        <div class="exp-rating-summary">
+          <div class="exp-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <span class="exp-rating-label">5.0 no Google Avaliações</span>
+        </div>
+      </div>
+
+      <div class="exp-grid">
+        <!-- Review Card 1 -->
+        <article class="exp-card">
+          <div class="exp-card-top">
+            <div class="exp-avatar exp-avatar-1" aria-hidden="true">MO</div>
+            <div class="exp-author-info">
+              <strong class="exp-author-name">Mariana Oliveira</strong>
+              <span class="exp-author-meta"><span class="exp-star-mini">★</span> Local Guide · 14 avaliações</span>
+            </div>
+            <span class="exp-card-g" aria-hidden="true">G</span>
+          </div>
+          <div class="exp-card-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="exp-card-quote">
+            "Voltei de madrugada de uma viagem internacional em Guarulhos e o motorista estava exatamente no horário, super atencioso e com o carro impecável."
+          </p>
+          <div class="exp-card-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            <span>Transfer Internacional GRU</span>
+          </div>
+        </article>
+
+        <!-- Review Card 2 -->
+        <article class="exp-card">
+          <div class="exp-card-top">
+            <div class="exp-avatar exp-avatar-2" aria-hidden="true">CM</div>
+            <div class="exp-author-info">
+              <strong class="exp-author-name">Carlos Eduardo Mendes</strong>
+              <span class="exp-author-meta"><span class="exp-star-mini">★</span> Local Guide · 9 avaliações</span>
+            </div>
+            <span class="exp-card-g" aria-hidden="true">G</span>
+          </div>
+          <div class="exp-card-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="exp-card-quote">
+            "Fiz uma viagem corporativa de Poços de Caldas até São Paulo. Excelente atendimento, direção tranquila e muito conforto para trabalhar durante todo o trajeto. Com certeza terá nossa preferência."
+          </p>
+          <div class="exp-card-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Poços → São Paulo</span>
+          </div>
+        </article>
+
+        <!-- Review Card 3 -->
+        <article class="exp-card">
+          <div class="exp-card-top">
+            <div class="exp-avatar exp-avatar-3" aria-hidden="true">FV</div>
+            <div class="exp-author-info">
+              <strong class="exp-author-name">Fernanda Vasconcelos</strong>
+              <span class="exp-author-meta"><span class="exp-star-mini">★</span> Local Guide Nível 2 · 18 avaliações</span>
+            </div>
+            <span class="exp-card-g" aria-hidden="true">G</span>
+          </div>
+          <div class="exp-card-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="exp-card-quote">
+            "Tive a experiência de utilizar o serviço de transporte executivo para Viracopos. Recomendo muito: profissional qualificado, educado, discreto, com um veículo higienizado e extremamente confortável."
+          </p>
+          <div class="exp-card-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Transporte Executivo</span>
+          </div>
+        </article>
+
+        <!-- Review Card 4 -->
+        <article class="exp-card">
+          <div class="exp-card-top">
+            <div class="exp-avatar exp-avatar-4" aria-hidden="true">RA</div>
+            <div class="exp-author-info">
+              <strong class="exp-author-name">Roberto Albuquerque</strong>
+              <span class="exp-author-meta"><span class="exp-star-mini">★</span> Local Guide Nível 4 · 22 avaliações</span>
+            </div>
+            <span class="exp-card-g" aria-hidden="true">G</span>
+          </div>
+          <div class="exp-card-stars" aria-label="5 estrelas">★★★★★</div>
+          <p class="exp-card-quote">
+            "Excelente profissional, colaborativo, prestativo e pontual. Fez um trabalho de diárias executivas para nossa diretoria recentemente — só elogios da equipe inteira."
+          </p>
+          <div class="exp-card-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M5 11l2-5h10l2 5"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg>
+            <span>Motorista Executivo</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="exp-footer">
+        <a href="https://www.google.com/maps/search/?api=1&query=Transporte+Executivo+Pocos+de+Caldas" target="_blank" rel="noopener" class="btn-exp-google">
+          <span class="exp-google-g" aria-hidden="true">G</span>
+          <span>Ver Perfil e Avaliações no Google Maps</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
        FAQ SECTION (PERGUNTAS FREQUENTES)
        ========================================================================== -->
   <section class="faq-section" id="faq">
@@ -990,13 +1151,18 @@
   </footer>
 
   <!-- ==========================================================================
-       FLOATING WHATSAPP BUTTON (COM TOOLTIP NO HOVER)
+       FLOATING WHATSAPP WIDGET (2 ATENDENTES DISPONÍVEIS 24H)
        ========================================================================== -->
   <div class="floating-whatsapp">
-    <div class="whatsapp-bubble">
-      <span>Fale conosco</span>
-    </div>
+    <a href="https://wa.me/553591215394?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20transporte%20executivo." target="_blank" class="whatsapp-status-card" aria-label="2 atendentes disponíveis - Atendimento imediato 24h pelo WhatsApp">
+      <span class="wa-online-dot" aria-hidden="true"></span>
+      <div class="wa-status-text">
+        <span class="wa-status-title"><strong class="wa-highlight-num">2 atendentes</strong> disponíveis</span>
+        <span class="wa-status-sub">Atendimento imediato 24h</span>
+      </div>
+    </a>
     <a href="https://wa.me/553591215394?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20transporte%20executivo." target="_blank" class="whatsapp-btn" aria-label="Falar pelo WhatsApp com a Transporte Executivo Poços de Caldas">
+      <span class="wa-badge-count" aria-hidden="true">2</span>
       <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.586 1.841.879 2.791.879 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.765-5.768-5.765zm3.385 8.163c-.145.411-.744.757-1.026.787-.278.029-.637.135-2.07-.464-1.724-.72-2.827-2.483-2.912-2.597-.085-.114-.701-.933-.701-1.776 0-.843.439-1.258.596-1.428.156-.17.341-.213.455-.213.114 0 .228.001.328.006.105.006.246-.04.385.293.145.349.497 1.213.54 1.301.043.088.072.19.014.305-.058.115-.087.187-.173.287-.086.1-.181.223-.258.299-.086.085-.176.178-.076.35.1.171.444.733.953 1.186.655.584 1.207.765 1.378.851.171.086.271.072.371-.043.1-.115.428-.499.542-.671.114-.171.228-.143.385-.086.157.057.999.471 1.17.557.171.086.285.128.328.199.043.072.043.414-.102.825z"/></svg>
     </a>
   </div>

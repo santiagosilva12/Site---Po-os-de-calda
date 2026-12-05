@@ -13,22 +13,34 @@ document.addEventListener('DOMContentLoaded', () => {
   // Hero Multilingual Content (Subtitle & Highlights Bar)
   const heroTranslations = {
     pt: {
-      items: ['Transfers para aeroportos', 'Viagens corporativas', 'Diárias com motorista'],
-      subline: 'Sul de Minas e São Paulo · Um só contato, do orçamento ao desembarque.',
+      items: [
+        'Transfers para aeroportos (GRU, CGH e VCP) com monitoramento de voo',
+        'Viagens corporativas com pontualidade, sigilo absoluto e nota fiscal',
+        'Diárias e eventos com motorista particular em veículos de alto padrão'
+      ],
+      subline: 'Frota executiva revisada, conforto de primeira classe e um único contato dedicado — do orçamento imediato ao desembarque.',
       highlights: ['Atendimento 24h', 'Motoristas credenciados', 'Sul de Minas e São Paulo', 'Monitoramento de voo'],
       contactBtn: 'Fale conosco',
       mobileDesc: 'Transfers, viagens corporativas e diárias com motorista.'
     },
     en: {
-      items: ['Airport transfers', 'Corporate travel', 'Chauffeur by the day'],
-      subline: 'Southern Minas Gerais and São Paulo · One contact, from quote to drop-off.',
+      items: [
+        'Airport transfers (GRU, CGH & VCP) with real-time flight monitoring',
+        'Corporate travel with punctuality, full discretion, and invoicing',
+        'Chauffeur by the day and events in high-standard executive vehicles'
+      ],
+      subline: 'Inspected executive fleet, first-class comfort, and a single dedicated contact — from quick quote to drop-off.',
       highlights: ['24/7 service', 'Vetted chauffeurs', 'Southern Minas & São Paulo', 'Flight monitoring'],
       contactBtn: 'Contact us',
       mobileDesc: 'Airport transfers, corporate travel, and chauffeur by the day.'
     },
     es: {
-      items: ['Traslados al aeropuerto', 'Viajes corporativos', 'Chofer por día'],
-      subline: 'Sur de Minas Gerais y São Paulo · Un solo contacto, del presupuesto al destino.',
+      items: [
+        'Traslados a aeropuertos (GRU, CGH y VCP) con monitoreo de vuelo',
+        'Viajes corporativos con puntualidad, discreción total y facturación',
+        'Chofer por día y eventos en vehículos ejecutivos de alto nivel'
+      ],
+      subline: 'Flota ejecutiva revisada, confort de primera clase y un solo contacto dedicado — del presupuesto rápido al destino.',
       highlights: ['Atención 24h', 'Choferes acreditados', 'Sur de Minas y São Paulo', 'Monitoreo de vuelos'],
       contactBtn: 'Contáctenos',
       mobileDesc: 'Traslados al aeropuerto, viajes corporativos y chofer por día.'
