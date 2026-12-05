@@ -39,11 +39,11 @@
   --shadow-xl: 0 20px 40px rgba(7, 21, 39, 0.16);
   --shadow-teal: 0 10px 30px rgba(0, 168, 150, 0.28);
   
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 30px;
-  --radius-full: 9999px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-full: 8px;
   
   --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -92,8 +92,8 @@ button, input, select, textarea {
 }
 
 .container {
-  width: 100%;
-  max-width: 1240px;
+  width: 92%;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -568,7 +568,7 @@ button, input, select, textarea {
 .hero-video-bg .hero-corolla-bg {
   transform-origin: 70% 62%;
   will-change: transform;
-  animation: corollaConstantApproach 26s linear infinite alternate;
+  animation: corollaConstantApproach 8s ease-in-out infinite alternate;
 }
 
 @keyframes corollaConstantApproach {
@@ -576,7 +576,7 @@ button, input, select, textarea {
     transform: scale(1.0) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.12) translate3d(-1.5%, -0.8%, 0);
+    transform: scale(1.15) translate3d(-2.2%, -1.2%, 0);
   }
 }
 
@@ -639,13 +639,12 @@ video::-webkit-media-controls-play-button {
   }
 }
 
+/* Entrada da capa gerenciada via GSAP (sempre visível por padrão caso JS falhe) */
 .hero-tag,
 .hero-title,
 .hero-sub-wrapper,
-.hero-cta-group,
-.hero-highlights-bar {
-  opacity: 0;
-  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.hero-cta-group {
+  opacity: 1;
 }
 
 .hero-tag {
@@ -1653,7 +1652,7 @@ video::-webkit-media-controls-play-button {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(180deg, rgba(7, 21, 39, 0.4) 0%, rgba(7, 21, 39, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(7, 21, 39, 0.38) 0%, rgba(7, 21, 39, 0.06) 45%, rgba(7, 21, 39, 0.16) 100%);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -1677,7 +1676,8 @@ video::-webkit-media-controls-play-button {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
   letter-spacing: 1px;
 }
 
@@ -1781,10 +1781,10 @@ video::-webkit-media-controls-play-button {
 }
 
 .fleet-card-slim {
-  background: rgba(7, 21, 39, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xl);
-  padding: 32px 24px 28px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 20px 18px 20px;
   display: flex;
   flex-direction: column;
   transition: transform 0.35s cubic-bezier(0.2, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
@@ -1793,49 +1793,53 @@ video::-webkit-media-controls-play-button {
 }
 
 .fleet-card-slim:hover {
-  transform: translateY(-8px);
-  background: rgba(14, 32, 57, 0.8);
-  border-color: rgba(0, 229, 208, 0.5);
-  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 168, 150, 0.22);
+  transform: translateY(-6px);
+  background: rgba(14, 32, 57, 0.32);
+  border-color: rgba(0, 229, 208, 0.48);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(0, 168, 150, 0.16);
 }
 
 .fleet-card-slim-img {
-  width: 100%;
-  height: 200px;
+  width: calc(100% + 16px);
+  margin: 4px -8px 18px;
+  height: 225px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 6px 0 20px;
   position: relative;
 }
 
 .fleet-card-slim-img img {
+  width: 100%;
   max-width: 100%;
-  max-height: 190px;
+  max-height: 220px;
   object-fit: contain;
-  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.85));
+  mix-blend-mode: screen;
+  filter: contrast(1.08) brightness(1.05);
+  transform: scale(1.05);
   transition: transform 0.4s ease;
 }
 
 .fleet-card-slim:hover .fleet-card-slim-img img {
-  transform: scale(1.06);
+  transform: scale(1.11);
 }
 
 .fleet-card-slim-header h3 {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 700;
   color: var(--white);
-  margin-bottom: 4px;
+  margin-bottom: 0;
 }
 
 .fleet-card-specs {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin: 12px 0 18px;
-  padding-top: 14px;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 12px 0 0;
+  padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -3664,5 +3668,604 @@ video::-webkit-media-controls-play-button {
   .hero-title span.highlight {
     animation: none !important;
     background-position: 50% 0 !important;
+  }
+}
+
+/* ==========================================================================
+   HERO - REFINAMENTO EM PADRÃO DE LEITURA "F"
+   (Texto alinhado à esquerda em ~50% da largura; metade direita livre para o carro)
+   ========================================================================== */
+.hero-f-pattern {
+  --hero-gap: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 50%;
+  text-align: left;
+}
+
+/* Espaçamento vertical consistente entre os blocos: topo → título → checks → botões → selo */
+.hero-f-pattern > .hero-tag,
+.hero-f-pattern > .hero-title,
+.hero-f-pattern > .hero-sub-wrapper,
+.hero-f-pattern > .hero-cta-group {
+  margin: 0 0 var(--hero-gap) 0;
+}
+
+.hero-f-pattern > .hero-cta-group,
+.hero-f-pattern .hero-buttons {
+  margin-bottom: 0;
+}
+
+/* 1ª barra do F: título ~18% menor que antes (antes: clamp(2.85rem, 4.6vw, 4.35rem)) */
+.hero-title {
+  font-size: clamp(2.35rem, 3.75vw, 3.55rem);
+}
+
+/* 2ª barra do F (mais curta): itens com check */
+.hero-sub-list {
+  margin: 0;
+}
+
+/* Selo giratório: fecha a haste do F, abaixo dos botões, na mesma margem esquerda (~75% do tamanho) */
+.hero-spin-badge {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  display: flex;
+  width: 108px;
+  height: 108px;
+  margin-top: var(--hero-gap);
+  margin-left: -11px; /* compensa o respiro interno do SVG para alinhar o anel à margem do texto */
+  opacity: 0;
+  animation: heroBadgeFadeIn 0.8s ease 0.70s forwards;
+}
+
+@keyframes heroBadgeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-spin-badge .spin-badge-ring {
+  width: 108px;
+  height: 108px;
+}
+
+.hero-spin-badge .spin-badge-core {
+  width: 62px;
+  height: 62px;
+}
+
+.hero-spin-badge .spin-badge-core svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Laptops compactos: selo volta a aparecer (antes ficava oculto), título acompanha a largura */
+@media (max-width: 1240px) {
+  .hero-spin-badge {
+    display: flex;
+  }
+}
+
+/* Tablets: um pouco mais de largura para o texto, mantendo o carro livre à direita */
+@media (max-width: 1024px) {
+  .hero-f-pattern {
+    --hero-gap: 26px;
+    max-width: 58%;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 3.9vw, 2.6rem);
+  }
+}
+
+/* Mobile: mesma ordem do F (topo → título → checks → botões), tudo à esquerda; selo oculto */
+@media (max-width: 768px) {
+  .hero-f-pattern {
+    --hero-gap: 18px;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .hero-f-pattern > .hero-tag {
+    margin: 0 0 12px 0 !important;
+  }
+
+  .hero-f-pattern > .hero-title {
+    font-size: 1.6rem !important;
+    margin: 0 0 var(--hero-gap) 0 !important;
+  }
+
+  .hero-f-pattern > .hero-sub-wrapper {
+    margin: 0 0 22px 0 !important;
+  }
+
+  /* A linha extra de apoio sai para manter o F: os checks assumem esse papel */
+  .hero-mobile-desc {
+    display: none !important;
+  }
+
+  .hero-sub-list {
+    display: flex !important;
+    gap: 8px;
+  }
+
+  .hero-sub-list li {
+    align-items: flex-start;
+    font-size: 0.86rem;
+    line-height: 1.38;
+  }
+
+  .hero-sub-list .check-icon {
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+  }
+
+  .hero-f-pattern > .hero-cta-group {
+    margin: 0 !important;
+  }
+
+  .hero-buttons {
+    align-items: flex-start !important;
+    gap: 6px;
+  }
+
+  .btn-hero-main {
+    display: inline-flex !important;
+    padding: 15px 28px;
+    font-size: 1rem;
+  }
+
+  .hero-link-secondary {
+    padding: 8px 0 !important;
+    justify-content: flex-start !important;
+  }
+
+  .hero-spin-badge {
+    display: none !important;
+  }
+}
+
+/* Tablets em retrato (481–768px): limita a largura da coluna de texto para manter o F compacto */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero-f-pattern {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-f-pattern > .hero-title {
+    font-size: 1.45rem !important;
+  }
+  .hero-sub-list li {
+    font-size: 0.8rem;
+  }
+}
+
+/* Telas baixas (ex.: notebooks 1366x650): compacta o espaçamento para tudo caber na dobra */
+@media (min-width: 769px) and (max-height: 760px) {
+  .hero-f-pattern {
+    --hero-gap: 20px;
+  }
+  .hero-spin-badge {
+    width: 96px;
+    height: 96px;
+  }
+  .hero-spin-badge .spin-badge-ring {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-spin-badge {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   HEADER E CONTAINER DA HERO - LARGURA MÁXIMA 1280px, ALINHAMENTO E RESPIRO
+   ========================================================================== */
+.header {
+  height: 108px;
+}
+
+.header.scrolled {
+  height: 80px;
+}
+
+/* Container centralizado amplo compartilhado entre header e hero */
+.header .container-wide,
+.hero .container-wide {
+  max-width: 1620px;
+  width: 92%;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.navbar {
+  gap: clamp(16px, 2vw, 32px);
+  align-items: center;
+}
+
+/* Logo centralizado verticalmente com >= 16px de respiro em cima e embaixo (108 - 74 = 34 / 2 = 17px) */
+.brand-logo img {
+  height: 74px;
+}
+
+.header.scrolled .brand-logo img {
+  height: 48px;
+}
+
+/* Menu centralizado entre logo e ações, com espaçamento uniforme */
+.nav-links {
+  gap: clamp(12px, 1.5vw, 28px);
+}
+
+.nav-link {
+  font-size: clamp(0.86rem, 1.02vw, 0.98rem);
+}
+
+@media (max-width: 1240px) {
+  .header .container-wide,
+  .hero .container-wide {
+    padding: 0 24px;
+  }
+  .navbar {
+    gap: clamp(10px, 1.2vw, 16px);
+  }
+  .brand-logo img {
+    height: 70px;
+  }
+  .nav-links {
+    gap: clamp(8px, 1vw, 14px);
+  }
+  .nav-link {
+    font-size: clamp(0.78rem, 0.92vw, 0.88rem);
+  }
+  .nav-actions {
+    gap: clamp(10px, 1.2vw, 18px);
+  }
+  .btn-header-contact {
+    padding: 9px 15px;
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header {
+    height: 88px;
+  }
+  .header.scrolled {
+    height: 72px;
+  }
+  .brand-logo img {
+    height: 54px;
+  }
+  .header.scrolled .brand-logo img {
+    height: 40px;
+  }
+  .nav-links {
+    top: 88px;
+    max-height: calc(100vh - 88px);
+  }
+  .header.scrolled .nav-links {
+    top: 72px;
+    max-height: calc(100vh - 72px);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: 76px;
+  }
+  .header.scrolled {
+    height: 68px;
+  }
+  .header .container-wide,
+  .hero .container-wide {
+    width: 100%;
+    max-width: 1280px;
+    padding: 0 24px !important;
+  }
+  .hero {
+    padding: 0 0 40px !important;
+  }
+  .navbar {
+    padding: 0 !important;
+  }
+  .brand-logo img {
+    height: 44px !important;
+  }
+  .header.scrolled .brand-logo img {
+    height: 36px !important;
+  }
+  .mobile-toggle {
+    width: auto;
+    height: auto;
+    padding: 4px 0 4px 4px;
+  }
+  .nav-links {
+    top: 76px;
+    max-height: calc(100vh - 76px);
+  }
+  .header.scrolled .nav-links {
+    top: 68px;
+    max-height: calc(100vh - 68px);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 0 0 36px !important;
+  }
+}
+
+/* ==========================================================================
+   PADRONIZAÇÃO DE BORDAS POUCO ARREDONDADAS EM TODO O SITE
+   ========================================================================== */
+.exp-card,
+.exp-card-tag,
+.btn-exp-google,
+.about-main-image,
+.about-main-image img,
+.about-stat-card,
+.about-highlight-box,
+.feature-box,
+.feature-icon,
+.step-journey-icon,
+.faq-item,
+.cta-banner-content,
+.pwa-install-banner,
+.btn-pwa-install,
+.whatsapp-status-card {
+  border-radius: 8px !important;
+}
+
+/* ==========================================================================
+   TRAJETOS REAIS - ZOOM / LIGHTBOX MODAL
+   ========================================================================== */
+.real-place-item {
+  cursor: zoom-in;
+}
+
+.real-place-item::after {
+  content: '⤢';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: rgba(7, 21, 39, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--white);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  pointer-events: none;
+}
+
+.real-place-item:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(4, 13, 24, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.photo-lightbox[hidden] {
+  display: none !important;
+}
+
+.photo-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-figure {
+  margin: 0;
+  max-width: min(1100px, 88vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.lightbox-caption {
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: var(--teal-500);
+  border-color: var(--teal-300);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  background: var(--teal-500);
+  border-color: var(--teal-300);
+}
+
+.lightbox-prev {
+  left: 24px;
+}
+
+.lightbox-next {
+  right: 24px;
+}
+
+@media (max-width: 768px) {
+  .photo-lightbox {
+    padding: 16px;
+  }
+  .lightbox-figure {
+    max-width: 94vw;
+  }
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+  }
+  .lightbox-prev {
+    left: 10px;
+  }
+  .lightbox-next {
+    right: 10px;
+  }
+}
+
+/* ==========================================================================
+   FAIXA DE TRANSIÇÃO COM ROLAGEM CONTÍNUA (MARQUEE ENTRE HERO E SOBRE NÓS)
+   ========================================================================== */
+.hero-marquee-strip {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(90deg, #030812 0%, #071326 50%, #030812 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 16px 0;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: heroMarqueeScroll 32s linear infinite;
+}
+
+.hero-marquee-strip:hover .hero-marquee-track {
+  animation-play-state: paused;
+}
+
+.hero-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.hero-marquee-group span {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.hero-marquee-group .marquee-sep {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(2px);
+}
+
+@keyframes heroMarqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-marquee-strip {
+    padding: 13px 0;
+  }
+  .hero-marquee-group {
+    gap: 20px;
+    padding-right: 20px;
+  }
+  .hero-marquee-group span {
+    font-size: 0.86rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none !important;
   }
 }

@@ -56,6 +56,8 @@ try {
                 ".png"  { "image/png" }
                 ".jpg"  { "image/jpeg" }
                 ".jpeg" { "image/jpeg" }
+                ".webp" { "image/webp" }
+                ".mp4"  { "video/mp4" }
                 ".ico"  { "image/x-icon" }
                 default { "application/octet-stream" }
             }
