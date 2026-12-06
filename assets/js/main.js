@@ -101,40 +101,14 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const lang = btn.getAttribute('data-lang');
-      if (activeLangCode) {
-        activeLangCode.textContent = lang.toUpperCase();
-      }
-      if (mobileLangDropdown) {
-        mobileLangDropdown.classList.remove('open');
-        if (mobileLangTrigger) mobileLangTrigger.setAttribute('aria-expanded', 'false');
-      }
-
-      allLangButtons.forEach(b => {
-        if (b.getAttribute('data-lang') === lang) {
-          b.classList.add('active');
-        } else {
-          b.classList.remove('active');
-        }
-      });
-      updateHeroLang(lang);
+      const inSubdir = /\/(en|es)(\/|$)/.test(window.location.pathname);
 
       if (lang === 'en') {
-        const waBtns = document.querySelectorAll('a[href^="https://wa.me"]');
-        waBtns.forEach(a => {
-          if (!a.dataset.originalHref) a.dataset.originalHref = a.getAttribute('href');
-          a.setAttribute('href', 'https://wa.me/553591215394?text=Hello!%20I%20would%20like%20to%20request%20a%20quote%20for%20executive%20transportation.');
-        });
+        window.location.href = inSubdir ? '../en/' : './en/';
       } else if (lang === 'es') {
-        const waBtns = document.querySelectorAll('a[href^="https://wa.me"]');
-        waBtns.forEach(a => {
-          if (!a.dataset.originalHref) a.dataset.originalHref = a.getAttribute('href');
-          a.setAttribute('href', 'https://wa.me/553591215394?text=Hola!%20Me%20gustar%C3%ADa%20solicitar%20un%20presupuesto%20de%20transporte%20ejecutivo.');
-        });
+        window.location.href = inSubdir ? '../es/' : './es/';
       } else {
-        const waBtns = document.querySelectorAll('a[href^="https://wa.me"]');
-        waBtns.forEach(a => {
-          if (a.dataset.originalHref) a.setAttribute('href', a.dataset.originalHref);
-        });
+        window.location.href = inSubdir ? '../' : './';
       }
     });
   });
@@ -555,7 +529,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. Service Worker Registration
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
+      const swPath = /\/(en|es)(\/|$)/.test(window.location.pathname) ? '../sw.js' : './sw.js';
+      navigator.serviceWorker.register(swPath)
         .then(reg => {
           console.log('[PWA] ServiceWorker registrado com sucesso:', reg.scope);
         })
