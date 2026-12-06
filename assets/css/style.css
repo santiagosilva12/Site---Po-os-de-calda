@@ -4375,10 +4375,27 @@ video::-webkit-media-controls-play-button {
 }
 
 @media (max-width: 768px) {
-  /* 1. Ícone WhatsApp nítido no header e flutuante mobile */
+  /* 1. Botão WhatsApp redondo (36px, fundo verde da marca, SVG preenchido 20px) + alinhamento no header mobile */
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mobile-wa-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, var(--teal-500) 0%, var(--teal-400) 100%) !important;
+    color: var(--white) !important;
+    padding: 0 !important;
+    box-shadow: 0 4px 12px rgba(8, 151, 133, 0.35) !important;
+    flex-shrink: 0;
+  }
+
   .mobile-wa-icon svg {
-    width: 26px;
-    height: 26px;
+    width: 20px;
+    height: 20px;
     display: block;
   }
 

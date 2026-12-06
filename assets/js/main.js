@@ -233,12 +233,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const servicesGrid = document.getElementById('servicesGrid');
       if (servicesGrid) {
-        servicesGrid.scrollTo({ left: 0, behavior: 'smooth' });
+        servicesGrid.scrollTo({ left: 0, behavior: 'auto' });
       }
 
       setTimeout(() => {
         if (typeof window.__refreshServiceCarousel === 'function') {
-          window.__refreshServiceCarousel();
+          window.__refreshServiceCarousel(true);
         }
         if (typeof ScrollTrigger !== 'undefined') {
           ScrollTrigger.refresh();
@@ -247,13 +247,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Mobile Scroll-Snap Carousels (Dots Indicator — Frota, Trajetos, Serviços, Avaliações)
+  // Mobile Scroll-Snap Carousels (Reset para 1º card + Dots + Autoplay 4s com IntersectionObserver)
   const mobileCarouselConfigs = [
     { container: '.fleet-grid-slim', item: '.fleet-card-slim' },
     { container: '.real-places-grid', item: '.real-place-item' },
     { container: '.services-grid', item: '.service-card', isServices: true },
     { container: '.exp-grid', item: '.exp-card' }
   ];
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileCarouselResetters = [];
 
   mobileCarouselConfigs.forEach(({ container: containerSel, item: itemSel, isServices }) => {
     const track = document.querySelector(containerSel);
@@ -266,7 +269,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let visibleItems = [];
     let dotButtons = [];
+    let activeIdx = 0;
     let scrollTicking = false;
+    let isVisible = false;
+    let autoplayTimer = null;
+    let resumeTimer = null;
+
+    const getCardScrollLeft = (el) => {
+      if (!el) return 0;
+      const trackRect = track.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      return Math.max(0, Math.round(track.scrollLeft + (elRect.left - trackRect.left) - 20));
+    };
 
     const updateActiveDot = () => {
       if (!visibleItems.length || !dotButtons.length) return;
@@ -282,33 +296,87 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
+      activeIdx = closestIdx;
       dotButtons.forEach((dot, idx) => {
         dot.classList.toggle('active', idx === closestIdx);
       });
     };
 
-    const buildDots = () => {
+    const stopAutoplay = () => {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    };
+
+    const startAutoplay = () => {
+      stopAutoplay();
+      if (prefersReducedMotion.matches) return;
+      if (window.innerWidth > 768) return;
+      if (!isVisible || visibleItems.length <= 1) return;
+
+      autoplayTimer = setInterval(() => {
+        if (prefersReducedMotion.matches || window.innerWidth > 768 || !isVisible || visibleItems.length <= 1) {
+          stopAutoplay();
+          return;
+        }
+        const nextIdx = (activeIdx + 1) % visibleItems.length;
+        activeIdx = nextIdx;
+        const targetLeft = nextIdx === 0 ? 0 : getCardScrollLeft(visibleItems[nextIdx]);
+        track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        dotButtons.forEach((dot, idx) => dot.classList.toggle('active', idx === nextIdx));
+      }, 4000);
+    };
+
+    const pauseForUser = () => {
+      stopAutoplay();
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        startAutoplay();
+      }, 6000);
+    };
+
+    const resetToFirst = () => {
+      track.scrollLeft = 0;
+      activeIdx = 0;
+      dotButtons.forEach((dot, idx) => dot.classList.toggle('active', idx === 0));
+    };
+
+    const buildDots = (shouldReset = false) => {
       visibleItems = Array.from(track.querySelectorAll(itemSel)).filter(
         (el) => getComputedStyle(el).display !== 'none'
       );
       dotsWrap.innerHTML = '';
       dotButtons = [];
 
-      if (visibleItems.length <= 1) return;
+      if (visibleItems.length <= 1) {
+        stopAutoplay();
+        if (shouldReset) track.scrollLeft = 0;
+        return;
+      }
 
       visibleItems.forEach((el, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'mobile-carousel-dot' + (idx === 0 ? ' active' : '');
         dot.addEventListener('click', () => {
-          const leftPos = Math.max(0, el.offsetLeft - 20);
-          track.scrollTo({ left: leftPos, behavior: 'smooth' });
+          pauseForUser();
+          activeIdx = idx;
+          const targetLeft = idx === 0 ? 0 : getCardScrollLeft(el);
+          track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+          dotButtons.forEach((d, i) => d.classList.toggle('active', i === idx));
         });
         dotsWrap.appendChild(dot);
         dotButtons.push(dot);
       });
 
-      updateActiveDot();
+      if (shouldReset) {
+        resetToFirst();
+      } else {
+        updateActiveDot();
+      }
+
+      startAutoplay();
     };
 
     track.addEventListener(
@@ -325,10 +393,56 @@ document.addEventListener('DOMContentLoaded', () => {
       { passive: true }
     );
 
-    buildDots();
+    ['touchstart', 'pointerdown', 'mousedown', 'wheel'].forEach((evt) => {
+      track.addEventListener(evt, pauseForUser, { passive: true });
+    });
+    track.addEventListener('click', pauseForUser);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) {
+              startAutoplay();
+            } else {
+              stopAutoplay();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(track);
+    }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        stopAutoplay();
+      } else {
+        startAutoplay();
+      }
+    });
+
+    buildDots(true);
+    mobileCarouselResetters.push(resetToFirst);
     if (isServices) {
       window.__refreshServiceCarousel = buildDots;
     }
+  });
+
+  // Garante início no 1º card mesmo se o navegador restaurar a rolagem após load/pageshow
+  const resetAllMobileCarousels = () => {
+    if (window.innerWidth <= 768) {
+      mobileCarouselResetters.forEach((fn) => fn());
+    }
+  };
+  window.addEventListener('load', () => {
+    resetAllMobileCarousels();
+    setTimeout(resetAllMobileCarousels, 120);
+  });
+  window.addEventListener('pageshow', () => {
+    resetAllMobileCarousels();
+    setTimeout(resetAllMobileCarousels, 120);
   });
 
   // Smooth scroll for anchor links (with fixed header offset) + active nav tracking
