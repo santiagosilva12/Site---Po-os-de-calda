@@ -247,11 +247,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Mobile Scroll-Snap Carousels (Reset para 1º card + Dots + Autoplay 4s com IntersectionObserver)
+  // Mobile Scroll-Snap Carousels (Reset para 1º card + Dots + Autoplay 5s suave 800ms compatível com iOS Safari e Android)
   const mobileCarouselConfigs = [
     { container: '.fleet-grid-slim', item: '.fleet-card-slim' },
     { container: '.real-places-grid', item: '.real-place-item' },
     { container: '.services-grid', item: '.service-card', isServices: true },
+    { container: '.steps-journey-grid', item: '.step-journey-card' },
     { container: '.exp-grid', item: '.exp-card' }
   ];
 
@@ -274,22 +275,61 @@ document.addEventListener('DOMContentLoaded', () => {
     let isVisible = false;
     let autoplayTimer = null;
     let resumeTimer = null;
+    let animFrameId = null;
 
-    const getCardScrollLeft = (el) => {
+    const getCardOffsetLeft = (el) => {
       if (!el) return 0;
-      const trackRect = track.getBoundingClientRect();
-      const elRect = el.getBoundingClientRect();
-      return Math.max(0, Math.round(track.scrollLeft + (elRect.left - trackRect.left) - 20));
+      return Math.max(0, el.offsetLeft - 20);
+    };
+
+    const cancelSmoothAnim = () => {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+        track.style.scrollSnapType = '';
+      }
+    };
+
+    // Transição suave (~800ms) que funciona de forma confiável no Safari iOS e Chrome Android
+    const animateScrollTo = (targetLeft, duration = 800) => {
+      cancelSmoothAnim();
+      const startLeft = track.scrollLeft;
+      const diff = targetLeft - startLeft;
+      if (Math.abs(diff) < 1) return;
+
+      track.style.scrollSnapType = 'none';
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        track.scrollLeft = startLeft + diff * eased;
+
+        if (progress < 1) {
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          animFrameId = null;
+          track.scrollLeft = targetLeft;
+          track.style.scrollSnapType = '';
+          updateActiveDot();
+        }
+      };
+
+      animFrameId = requestAnimationFrame(step);
     };
 
     const updateActiveDot = () => {
       if (!visibleItems.length || !dotButtons.length) return;
-      const trackRect = track.getBoundingClientRect();
+      const currentLeft = track.scrollLeft;
       let closestIdx = 0;
       let minDist = Infinity;
 
       visibleItems.forEach((el, idx) => {
-        const dist = Math.abs(el.getBoundingClientRect().left - trackRect.left - 20);
+        const dist = Math.abs(getCardOffsetLeft(el) - currentLeft);
         if (dist < minDist) {
           minDist = dist;
           closestIdx = idx;
@@ -322,13 +362,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const nextIdx = (activeIdx + 1) % visibleItems.length;
         activeIdx = nextIdx;
-        const targetLeft = nextIdx === 0 ? 0 : getCardScrollLeft(visibleItems[nextIdx]);
-        track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        const targetLeft = nextIdx === 0 ? 0 : getCardOffsetLeft(visibleItems[nextIdx]);
         dotButtons.forEach((dot, idx) => dot.classList.toggle('active', idx === nextIdx));
-      }, 4000);
+        animateScrollTo(targetLeft, 800);
+      }, 5000);
     };
 
     const pauseForUser = () => {
+      cancelSmoothAnim();
       stopAutoplay();
       if (resumeTimer) clearTimeout(resumeTimer);
       resumeTimer = setTimeout(() => {
@@ -337,6 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const resetToFirst = () => {
+      cancelSmoothAnim();
       track.scrollLeft = 0;
       activeIdx = 0;
       dotButtons.forEach((dot, idx) => dot.classList.toggle('active', idx === 0));
@@ -362,9 +404,9 @@ document.addEventListener('DOMContentLoaded', () => {
         dot.addEventListener('click', () => {
           pauseForUser();
           activeIdx = idx;
-          const targetLeft = idx === 0 ? 0 : getCardScrollLeft(el);
-          track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+          const targetLeft = idx === 0 ? 0 : getCardOffsetLeft(el);
           dotButtons.forEach((d, i) => d.classList.toggle('active', i === idx));
+          animateScrollTo(targetLeft, 650);
         });
         dotsWrap.appendChild(dot);
         dotButtons.push(dot);
@@ -382,6 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
     track.addEventListener(
       'scroll',
       () => {
+        if (animFrameId) return;
         if (!scrollTicking) {
           scrollTicking = true;
           requestAnimationFrame(() => {
@@ -406,17 +449,19 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isVisible) {
               startAutoplay();
             } else {
+              cancelSmoothAnim();
               stopAutoplay();
             }
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0.2 }
       );
       observer.observe(track);
     }
 
     window.addEventListener('resize', () => {
       if (window.innerWidth > 768) {
+        cancelSmoothAnim();
         stopAutoplay();
       } else {
         startAutoplay();

@@ -4482,11 +4482,13 @@ video::-webkit-media-controls-play-button {
     margin-top: 4px !important;
   }
 
-  /* 3. Carrosséis horizontais (scroll-snap) para Frota, Trajetos, Serviços e Avaliações */
+  /* 3. Carrosséis horizontais (scroll-snap) para Frota, Trajetos, Serviços, Como Funciona e Avaliações */
   .fleet-grid-slim,
   .real-places-grid,
   .services-grid,
+  .steps-journey-grid,
   .exp-grid {
+    position: relative;
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -4507,6 +4509,7 @@ video::-webkit-media-controls-play-button {
   .fleet-grid-slim::-webkit-scrollbar,
   .real-places-grid::-webkit-scrollbar,
   .services-grid::-webkit-scrollbar,
+  .steps-journey-grid::-webkit-scrollbar,
   .exp-grid::-webkit-scrollbar,
   .services-filter::-webkit-scrollbar {
     display: none;
@@ -4515,6 +4518,7 @@ video::-webkit-media-controls-play-button {
   .fleet-grid-slim > .fleet-card-slim,
   .real-places-grid > .real-place-item,
   .services-grid > .service-card,
+  .steps-journey-grid > .step-journey-card,
   .exp-grid > .exp-card {
     flex: 0 0 85% !important;
     width: 85% !important;
@@ -4526,6 +4530,7 @@ video::-webkit-media-controls-play-button {
 
   .fleet-grid-slim > .fleet-card-slim,
   .services-grid > .service-card,
+  .steps-journey-grid > .step-journey-card,
   .exp-grid > .exp-card {
     height: auto !important;
     min-height: 100%;
@@ -4533,6 +4538,50 @@ video::-webkit-media-controls-play-button {
 
   .real-places-grid > .real-place-item {
     height: 340px !important;
+  }
+
+  /* Padronização da imagem e espaçamento compacto dos cards da Frota no mobile */
+  .fleet-card-slim {
+    background: transparent !important;
+    padding: 18px 16px 18px !important;
+  }
+
+  .fleet-card-slim-img {
+    width: 100% !important;
+    aspect-ratio: 16 / 10;
+    height: auto !important;
+    margin: 0 0 12px !important;
+    background: transparent !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .fleet-card-slim-img img {
+    width: 90% !important;
+    height: 90% !important;
+    max-width: 90% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    mix-blend-mode: lighten !important;
+    transform: none !important;
+  }
+
+  /* Ocultar números (01–06) nos cards de Serviços no mobile */
+  .service-number {
+    display: none !important;
+  }
+
+  /* Alinhamento limpo do ícone oficial do WhatsApp nos botões mobile */
+  .btn-hero-main svg,
+  .btn-service-action svg,
+  .btn-teal svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: block;
   }
 
   /* Filtros da seção Serviços em linha única com rolagem horizontal */
