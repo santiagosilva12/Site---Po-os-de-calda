@@ -4362,3 +4362,202 @@ video::-webkit-media-controls-play-button {
     font-size: 38px !important;
   }
 }
+
+/* ==========================================================================
+   MOBILE ONLY (<= 768px) — WHATSAPP SVG NÍTIDO, SOBRE NÓS E CARROSSÉIS SNAP
+   ========================================================================== */
+.mobile-carousel-dots {
+  display: none;
+}
+
+.whatsapp-btn svg {
+  shape-rendering: geometricPrecision;
+}
+
+@media (max-width: 768px) {
+  /* 1. Ícone WhatsApp nítido no header e flutuante mobile */
+  .mobile-wa-icon svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+  }
+
+  .whatsapp-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  /* 2. Seção Sobre Nós: título + texto antes da foto 4:3 + selo compacto */
+  .about-grid {
+    display: flex !important;
+    flex-direction: column;
+    gap: 20px !important;
+  }
+
+  .about-text {
+    display: contents;
+  }
+
+  .about-text .section-tag {
+    order: 1;
+    margin-bottom: -10px;
+    align-self: flex-start;
+  }
+
+  .about-text .section-title {
+    order: 2;
+    margin-bottom: -6px;
+  }
+
+  .about-text .section-subtitle {
+    order: 3;
+    margin: 0 !important;
+  }
+
+  .about-visual-stack {
+    order: 4;
+    width: 100%;
+    position: relative;
+    margin: 4px 0 6px;
+  }
+
+  .about-main-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .about-main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  .about-stat-card {
+    position: absolute !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    right: auto !important;
+    margin: 0 !important;
+    max-width: 215px !important;
+    padding: 11px 14px !important;
+  }
+
+  .about-stat-card h4 {
+    font-size: 0.9rem !important;
+    margin-bottom: 3px !important;
+  }
+
+  .about-stat-card p {
+    font-size: 0.74rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .about-highlights-grid {
+    order: 5;
+    width: 100%;
+  }
+
+  .about-text > .btn {
+    order: 6;
+    align-self: flex-start;
+    margin-top: 4px !important;
+  }
+
+  /* 3. Carrosséis horizontais (scroll-snap) para Frota, Trajetos, Serviços e Avaliações */
+  .fleet-grid-slim,
+  .real-places-grid,
+  .services-grid,
+  .exp-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px !important;
+    align-items: stretch !important;
+    padding: 4px 20px 10px !important;
+    margin-left: -20px;
+    margin-right: -20px;
+    width: calc(100% + 40px) !important;
+    scrollbar-width: none;
+  }
+
+  .fleet-grid-slim::-webkit-scrollbar,
+  .real-places-grid::-webkit-scrollbar,
+  .services-grid::-webkit-scrollbar,
+  .exp-grid::-webkit-scrollbar,
+  .services-filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fleet-grid-slim > .fleet-card-slim,
+  .real-places-grid > .real-place-item,
+  .services-grid > .service-card,
+  .exp-grid > .exp-card {
+    flex: 0 0 85% !important;
+    width: 85% !important;
+    max-width: 85% !important;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    box-sizing: border-box;
+  }
+
+  .fleet-grid-slim > .fleet-card-slim,
+  .services-grid > .service-card,
+  .exp-grid > .exp-card {
+    height: auto !important;
+    min-height: 100%;
+  }
+
+  .real-places-grid > .real-place-item {
+    height: 340px !important;
+  }
+
+  /* Filtros da seção Serviços em linha única com rolagem horizontal */
+  .services-filter {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 10px;
+    padding: 2px 20px 8px;
+    margin: 0 -20px 22px;
+    scrollbar-width: none;
+  }
+
+  .service-filter-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Bolinhas (dots) indicadoras dos carrosséis mobile */
+  .mobile-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .mobile-carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.4);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .mobile-carousel-dot.active {
+    width: 22px;
+    background: var(--teal-400);
+  }
+}

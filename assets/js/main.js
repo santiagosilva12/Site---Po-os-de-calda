@@ -231,12 +231,104 @@ document.addEventListener('DOMContentLoaded', () => {
           }, 250);
         }
       });
+      const servicesGrid = document.getElementById('servicesGrid');
+      if (servicesGrid) {
+        servicesGrid.scrollTo({ left: 0, behavior: 'smooth' });
+      }
+
       setTimeout(() => {
+        if (typeof window.__refreshServiceCarousel === 'function') {
+          window.__refreshServiceCarousel();
+        }
         if (typeof ScrollTrigger !== 'undefined') {
           ScrollTrigger.refresh();
         }
       }, 280);
     });
+  });
+
+  // Mobile Scroll-Snap Carousels (Dots Indicator — Frota, Trajetos, Serviços, Avaliações)
+  const mobileCarouselConfigs = [
+    { container: '.fleet-grid-slim', item: '.fleet-card-slim' },
+    { container: '.real-places-grid', item: '.real-place-item' },
+    { container: '.services-grid', item: '.service-card', isServices: true },
+    { container: '.exp-grid', item: '.exp-card' }
+  ];
+
+  mobileCarouselConfigs.forEach(({ container: containerSel, item: itemSel, isServices }) => {
+    const track = document.querySelector(containerSel);
+    if (!track) return;
+
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'mobile-carousel-dots';
+    dotsWrap.setAttribute('aria-hidden', 'true');
+    track.insertAdjacentElement('afterend', dotsWrap);
+
+    let visibleItems = [];
+    let dotButtons = [];
+    let scrollTicking = false;
+
+    const updateActiveDot = () => {
+      if (!visibleItems.length || !dotButtons.length) return;
+      const trackRect = track.getBoundingClientRect();
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      visibleItems.forEach((el, idx) => {
+        const dist = Math.abs(el.getBoundingClientRect().left - trackRect.left - 20);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      dotButtons.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === closestIdx);
+      });
+    };
+
+    const buildDots = () => {
+      visibleItems = Array.from(track.querySelectorAll(itemSel)).filter(
+        (el) => getComputedStyle(el).display !== 'none'
+      );
+      dotsWrap.innerHTML = '';
+      dotButtons = [];
+
+      if (visibleItems.length <= 1) return;
+
+      visibleItems.forEach((el, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'mobile-carousel-dot' + (idx === 0 ? ' active' : '');
+        dot.addEventListener('click', () => {
+          const leftPos = Math.max(0, el.offsetLeft - 20);
+          track.scrollTo({ left: leftPos, behavior: 'smooth' });
+        });
+        dotsWrap.appendChild(dot);
+        dotButtons.push(dot);
+      });
+
+      updateActiveDot();
+    };
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            updateActiveDot();
+            scrollTicking = false;
+          });
+        }
+      },
+      { passive: true }
+    );
+
+    buildDots();
+    if (isServices) {
+      window.__refreshServiceCarousel = buildDots;
+    }
   });
 
   // Smooth scroll for anchor links (with fixed header offset) + active nav tracking
