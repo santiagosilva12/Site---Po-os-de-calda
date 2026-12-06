@@ -1412,7 +1412,7 @@ video::-webkit-media-controls-play-button {
   display: grid;
   grid-template-columns: 1fr 1.05fr;
   gap: 60px;
-  align-items: center;
+  align-items: start;
 }
 
 .about-visual-stack {
@@ -1598,6 +1598,15 @@ video::-webkit-media-controls-play-button {
   color: var(--teal-300);
   border-color: var(--teal-400);
   box-shadow: 0 6px 20px rgba(7, 21, 39, 0.2);
+}
+
+.service-filter-btn svg {
+  color: var(--teal-500);
+  flex-shrink: 0;
+}
+
+.service-filter-btn.active svg {
+  color: var(--teal-300);
 }
 
 .services-grid {
@@ -4267,5 +4276,89 @@ video::-webkit-media-controls-play-button {
 @media (prefers-reduced-motion: reduce) {
   .hero-marquee-track {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   HERO MOBILE (<= 768px) — TIPOGRAFIA DE IMPACTO + CARRO E ESTRADA VISÍVEIS
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero {
+    height: auto !important;
+    min-height: 100svh !important;
+    max-height: none !important;
+    padding: 112px 0 210px !important;
+    justify-content: flex-start !important;
+  }
+
+  .hero-content-container {
+    justify-content: flex-start !important;
+  }
+
+  .hero-f-pattern {
+    margin-top: 0 !important;
+  }
+
+  .hero-video-bg video,
+  .hero-video-bg .hero-corolla-bg {
+    object-position: 70% 78% !important;
+    filter: brightness(1.02) saturate(1.08) !important;
+  }
+
+  .hero-video-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 21, 39, 0.86) 0%,
+      rgba(7, 21, 39, 0.72) 48%,
+      rgba(7, 21, 39, 0.22) 76%,
+      rgba(7, 21, 39, 0.14) 92%,
+      rgba(7, 21, 39, 0.52) 100%
+    ) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .hero-f-pattern > .hero-tag {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.15em !important;
+    margin: 0 0 12px 0 !important;
+  }
+
+  .hero-f-pattern > .hero-title {
+    font-family: 'Barlow Condensed', var(--font-heading) !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    font-size: clamp(38px, 10.5vw, 44px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: 0.015em !important;
+    margin: 0 0 18px 0 !important;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  .hero-line {
+    line-height: 1.04 !important;
+  }
+
+  .hero-title span.highlight {
+    font-family: 'Barlow Condensed', var(--font-heading) !important;
+    font-style: italic !important;
+    font-weight: 700 !important;
+    font-size: 1em !important;
+    line-height: 1.04 !important;
+    padding: 0 !important;
+    color: var(--teal-300) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 110px 0 200px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-f-pattern > .hero-title {
+    font-size: 38px !important;
   }
 }
