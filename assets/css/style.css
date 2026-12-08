@@ -308,7 +308,7 @@ button, input, select, textarea {
   transform: translateY(-1px);
 }
 
-/* Language Selector (Bandeiras quadradas minimalistas nítidas: Brasil, EUA, Espanha) */
+/* Language Selector (Bandeiras oficiais realistas 4:3: Brasil, EUA, Espanha) */
 .lang-selector {
   display: inline-flex;
   align-items: center;
@@ -319,27 +319,45 @@ button, input, select, textarea {
 }
 
 .lang-btn {
-  width: 28px;
-  height: 28px;
+  position: relative;
+  width: 30px;
+  height: 22px;
   padding: 0;
-  border-radius: 4px;
+  border-radius: 3px;
   overflow: hidden;
   border: none;
-  outline: 1px solid rgba(255, 255, 255, 0.28);
+  outline: 1px solid rgba(255, 255, 255, 0.25);
   outline-offset: 0px;
-  background: transparent;
+  background: #0b192c;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.78;
-  transition: opacity 0.2s ease, outline-color 0.2s ease, transform 0.2s ease;
-  box-shadow: none;
+  opacity: 0.8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+  transition: opacity 0.2s ease, outline-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.lang-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 46%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.lang-btn .flag-img,
 .lang-btn .flag-svg {
-  width: 28px;
-  height: 28px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
@@ -347,14 +365,15 @@ button, input, select, textarea {
   opacity: 1;
   outline-color: rgba(255, 255, 255, 0.85);
   transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.48);
 }
 
 .lang-btn.active {
   opacity: 1;
   outline: 2px solid var(--teal-300);
   outline-offset: 2px;
-  box-shadow: none;
-  background: transparent;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  background: #0b192c;
 }
 
 .lang-divider {

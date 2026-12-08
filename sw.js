@@ -1,5 +1,5 @@
 // Service Worker - Transporte Executivo Poços de Caldas (PWA)
-const CACHE_NAME = 'transporte-executivo-v1.2.0';
+const CACHE_NAME = 'transporte-executivo-v1.2.1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -12,6 +12,9 @@ const PRECACHE_ASSETS = [
   './assets/js/vendor/ScrollTrigger.min.js',
   './assets/js/main.js',
   './assets/images/logo-white.svg',
+  './assets/images/flags/br.svg',
+  './assets/images/flags/us.svg',
+  './assets/images/flags/es.svg',
   './assets/images/logo-transparent.png',
   './assets/images/hero.jpg',
   './assets/images/og-cover.jpg',
