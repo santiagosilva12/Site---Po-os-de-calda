@@ -177,7 +177,7 @@ button, input, select, textarea {
   top: 0;
   left: 0;
   width: 100%;
-  height: 104px;
+  height: 92px;
   z-index: 1000;
   background: linear-gradient(180deg, rgba(7, 21, 39, 0.72) 0%, rgba(7, 21, 39, 0.42) 100%);
   backdrop-filter: blur(8px);
@@ -189,7 +189,7 @@ button, input, select, textarea {
 }
 
 .header.scrolled {
-  height: 76px;
+  height: 72px;
   background: rgba(7, 21, 39, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -219,14 +219,14 @@ button, input, select, textarea {
 }
 
 .brand-logo img {
-  height: 70px;
+  height: 64px;
   width: auto;
   object-fit: contain;
   transition: height 0.3s ease, transform 0.3s ease;
 }
 
 .header.scrolled .brand-logo img {
-  height: 54px;
+  height: 48px;
 }
 
 .brand-logo:hover img {
@@ -3853,11 +3853,11 @@ video::-webkit-media-controls-play-button {
    HEADER E CONTAINER DA HERO - LARGURA MÁXIMA 1280px, ALINHAMENTO E RESPIRO
    ========================================================================== */
 .header {
-  height: 108px;
+  height: 92px;
 }
 
 .header.scrolled {
-  height: 80px;
+  height: 72px;
 }
 
 /* Container centralizado amplo compartilhado entre header e hero */
@@ -3875,13 +3875,13 @@ video::-webkit-media-controls-play-button {
   align-items: center;
 }
 
-/* Logo centralizado verticalmente com >= 16px de respiro em cima e embaixo (108 - 74 = 34 / 2 = 17px) */
+/* Logo centralizado verticalmente com respiro equilibrado em cima e embaixo (92 - 64 = 28 / 2 = 14px) */
 .brand-logo img {
-  height: 74px;
+  height: 64px;
 }
 
 .header.scrolled .brand-logo img {
-  height: 48px;
+  height: 46px;
 }
 
 /* Menu centralizado entre logo e ações, com espaçamento uniforme */
@@ -3902,7 +3902,7 @@ video::-webkit-media-controls-play-button {
     gap: clamp(10px, 1.2vw, 16px);
   }
   .brand-logo img {
-    height: 70px;
+    height: 60px;
   }
   .nav-links {
     gap: clamp(8px, 1vw, 14px);
