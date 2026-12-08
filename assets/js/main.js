@@ -256,7 +256,6 @@ document.addEventListener('DOMContentLoaded', () => {
     { container: '.exp-grid', item: '.exp-card' }
   ];
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobileCarouselResetters = [];
 
   mobileCarouselConfigs.forEach(({ container: containerSel, item: itemSel, isServices }) => {
@@ -351,12 +350,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startAutoplay = () => {
       stopAutoplay();
-      if (prefersReducedMotion.matches) return;
       if (window.innerWidth > 768) return;
       if (!isVisible || visibleItems.length <= 1) return;
 
       autoplayTimer = setInterval(() => {
-        if (prefersReducedMotion.matches || window.innerWidth > 768 || !isVisible || visibleItems.length <= 1) {
+        if (window.innerWidth > 768 || !isVisible || visibleItems.length <= 1) {
           stopAutoplay();
           return;
         }
@@ -845,11 +843,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================================================
   // ANIMAÇÕES SUAVES COM GSAP + SCROLLTRIGGER
-  // Respeita prefers-reduced-motion; conteúdo sempre visível caso JS falhe.
+  // Conteúdo sempre visível caso JS falhe.
   // ==========================================================================
   const initScrollAnimations = () => {
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     try {
       gsap.registerPlugin(ScrollTrigger);
@@ -859,8 +856,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       mm.add(
         {
-          isDesktop: '(min-width: 769px) and (prefers-reduced-motion: no-preference)',
-          isMobile: '(max-width: 768px) and (prefers-reduced-motion: no-preference)'
+          isDesktop: '(min-width: 769px)',
+          isMobile: '(max-width: 768px)'
         },
         (context) => {
           const { isMobile } = context.conditions;

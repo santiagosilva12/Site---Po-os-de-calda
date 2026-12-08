@@ -3659,28 +3659,6 @@ video::-webkit-media-controls-play-button {
   }
 }
 
-/* Redução de movimento para acessibilidade */
-@media (prefers-reduced-motion: reduce) {
-  .hero-video-bg video,
-  .hero-video-bg .hero-corolla-bg {
-    animation: none !important;
-    transform: scale(1.0) !important;
-  }
-  .hero-tag,
-  .hero-title,
-  .hero-sub-wrapper,
-  .hero-cta-group,
-  .hero-highlights-bar {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-  .hero-title span.highlight {
-    animation: none !important;
-    background-position: 50% 0 !important;
-  }
-}
-
 /* ==========================================================================
    HERO - REFINAMENTO EM PADRÃO DE LEITURA "F"
    (Texto alinhado à esquerda em ~50% da largura; metade direita livre para o carro)
@@ -3868,13 +3846,6 @@ video::-webkit-media-controls-play-button {
   .hero-spin-badge .spin-badge-ring {
     width: 96px;
     height: 96px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-spin-badge {
-    opacity: 1 !important;
-    animation: none !important;
   }
 }
 
@@ -4271,12 +4242,6 @@ video::-webkit-media-controls-play-button {
   }
   .hero-marquee-group span {
     font-size: 0.86rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-marquee-track {
-    animation: none !important;
   }
 }
 
